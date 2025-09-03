@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Portfolio Design System - Sayuri Custodio */
+@layer base {
+  :root {
+    /* Core Brand Colors - HSL format */
+    --coral-primary:  251, 77%, 56%; /* #ff4b57 */
+    --coral-light: 202 100% 70%;
+    --coral-dark: 356 80% 55%;
+    --olive-primary: 61 91% 13%; /* #404403 */
+    --olive-light: 61 50% 25%;
+    --olive-dark: 61 100% 8%;
+    
+    /* Semantic Color System */
+    --background: 0 0% 100%;
+    --foreground: 218, 98%, 28%;
+    --primary: 251, 77%, 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 218, 98%, 28%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 356 100% 75%;
+    --accent-foreground: 61 91% 13%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --card: 0 0% 100%;
+    --card-foreground: 61 91% 13%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 356 100% 65%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--coral-primary)) 0%, hsl(var(--primary)) 100%);
+    --gradient-coral: linear-gradient(135deg, hsl(var(--coral-light)) 0%, hsl(var(--coral-primary)) 100%);
+    --gradient-olive: linear-gradient(135deg, hsl(var(--olive-light)) 0%, hsl(var(--olive-primary)) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted)) 100%);
+    
+    /* Shadows */
+    --shadow-coral: 0 10px 30px -10px hsl(var(--coral-primary) / 0.3);
+    --shadow-olive: 0 10px 30px -10px hsl(var(--olive-primary) / 0.3);
+    --shadow-elegant: 0 20px 60px -10px hsl(var(--coral-primary) / 0.2);
+    
+    /* Typography */
+    --font-poppins: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 61 91% 8%;
+    --foreground: 0 0% 98%;
+    --primary: 356 100% 70%;
+    --primary-foreground: 61 91% 13%;
+    --secondary: 61 50% 25%;
+    --secondary-foreground: 0 0% 98%;
+    --accent: 356 100% 65%;
+    --accent-foreground: 0 0% 98%;
+    --muted: 61 50% 15%;
+    --muted-foreground: 0 0% 65%;
+    --card: 61 50% 12%;
+    --card-foreground: 0 0% 98%;
+    --border: 61 30% 20%;
+    --input: 61 30% 20%;
+    --ring: 356 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-poppins antialiased;
+    font-family: var(--font-poppins);
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Gradient Backgrounds */
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .bg-gradient-coral {
+    background: var(--gradient-coral);
+  }
+  
+  .bg-gradient-olive {
+    background: var(--gradient-olive);
+  }
+  
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  /* Custom Shadows */
+  .shadow-coral {
+    box-shadow: var(--shadow-coral);
+  }
+  
+  .shadow-olive {
+    box-shadow: var(--shadow-olive);
+  }
+  
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  /* Animation Classes */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out;
+  }
+  
+  /* Hover Effects */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .hover-glow:hover {
+    box-shadow: 0 0 30px hsl(var(--coral-primary) / 0.5);
+  }
+  
+  /* Typography Utilities */
+  .text-gradient-coral {
+    background: var(--gradient-coral);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+/* Keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scroll Animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-coral);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-hero);
+}
