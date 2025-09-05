@@ -14,7 +14,7 @@ const Contact = () => {
       icon: Phone,
       label: 'Teléfono',
       value: '+51 966442710',
-      href: 'tel:+15551234567',
+      href: 'tel:+51966442710',
       gradient: 'bg-gradient-coral'
     },
     {

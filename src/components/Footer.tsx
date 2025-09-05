@@ -81,7 +81,7 @@ const Footer = () => {
                 sayuricustodio06@gmail.com
               </a>
               <a 
-                href="tel:+15551234567"
+                href="tel:+51966442710"
                 className="block text-secondary-foreground/80 hover:text-primary transition-colors duration-300"
               >
                 +51 966442710
